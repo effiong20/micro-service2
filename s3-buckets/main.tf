@@ -1,9 +1,9 @@
 provider "aws" {
-  region = "ap-south-1"
+  region = "us-east-1"
 }
 
 resource "aws_s3_bucket" "bucket1" {
-  bucket = "s3-bucket-1-govind-kemla1"
+  bucket = "s3-efffiong"
 
   tags = {
     Name        = "s3-bucket"
@@ -19,7 +19,7 @@ resource "aws_s3_bucket_versioning" "bucket1_versioning" {
 }
 
 resource "aws_s3_bucket" "bucket2" {
-  bucket = "s3-bucket-2-govind-kemla1"
+  bucket = "s3-effiong2"
 
   tags = {
     Name        = "s3-bucket"

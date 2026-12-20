@@ -2,7 +2,7 @@
 variable "region" {
   description = "AWS region"
   type = string
-  default = "ap-south-1"
+  default = "us-east-1"
 }
 
 variable "vpc-name" {
@@ -58,25 +58,25 @@ variable "sg-name" {
 variable "iam-role" {
   description = "IAM Role for the Jumphost Server"
   type = string
-  default = "project-iam-role1"
+  default = "project-iam-role2"
 }
 
 variable "ami_id" {
   description = "AMI ID for the EC2 instance"
   type        = string
-  default     = "ami-07a00cf47dbbc844c" // Replace with the latest AMI ID for your region
+  default     = "ami-02fffd5f990bcc920" // Replace with the latest AMI ID for your region
 }
 
 variable "instance_type" {
   description = "EC2 instance type"
   type        = string
-  default     = "m7i-flex.large"
+  default     = "c7i-flex.large"
 }
 
 variable "key_name" {
   description = "EC2 keypair"
   type        = string
-  default     = "key"
+  default     = "sample-key"
 }
 
 variable "instance_name" {
