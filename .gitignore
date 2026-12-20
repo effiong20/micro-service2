@@ -1,5 +1,6 @@
 
 # Terraform
+# Terraform files
 **/.terraform/
 *.tfstate
 *.tfstate.*
