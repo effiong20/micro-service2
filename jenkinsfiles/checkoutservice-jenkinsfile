@@ -46,6 +46,7 @@ pipeline {
                 IMAGE_NAME = "checkoutservice"
                 REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/checkoutservice"
                 YAML_FILE = "checkoutservice.yaml"
+                GIT_TOKAN = credentials('git_token')
             }
             steps {
                 dir('kubernetes-files') {

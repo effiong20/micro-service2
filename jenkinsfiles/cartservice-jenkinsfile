@@ -47,6 +47,7 @@ pipeline {
                 IMAGE_NAME = "cartservice"
                 REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/cartservice"
                 YAML_FILE = "cartservice.yaml"
+                GIT_TOKAN = credentials('git_token')
             }
             steps {
                 dir('kubernetes-files') {

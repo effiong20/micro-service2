@@ -55,6 +55,7 @@ pipeline {
                 IMAGE_NAME = "recommendationservice"
                 REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice"
                 YAML_FILE = "recommendationservice.yaml"
+                GIT_TOKAN = credentials('git_token')
             }
 
             steps {

@@ -44,6 +44,7 @@ pipeline {
                 IMAGE_NAME = "currencyservice"
                 REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/currencyservice"
                 YAML_FILE = "currencyservice.yaml"
+                GIT_TOKAN = credentials('git_token')
             }
             steps {
                 dir('kubernetes-files') {

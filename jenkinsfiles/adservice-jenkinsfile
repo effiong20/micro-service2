@@ -8,7 +8,7 @@ pipeline {
         IMAGE_NAME = "adservice"
         REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice"
         YAML_FILE = "adservice.yaml"
-        GIT_TOKAN = credentials('git-tokan')
+        GIT_TOKAN = credentials('git_token')
     }
 
     stages {
