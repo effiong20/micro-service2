@@ -3,10 +3,10 @@ pipeline {
 
     environment {
         GIT_REPO_NAME = "micro-service"
-        GIT_EMAIL = "gsharma1298@gmail.com"
-        GIT_USER_NAME = "gsharma1298"
+        GIT_EMAIL = "effiongeno20@gmail.com"
+        GIT_USER_NAME = "effiong20"
         IMAGE_NAME = "adservice"
-        REPO_URL = "253291597598.dkr.ecr.ap-south-1.amazonaws.com/adservice"
+        REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice"
         YAML_FILE = "adservice.yaml"
         GIT_TOKAN = credentials('git-tokan')
     }
@@ -20,7 +20,7 @@ pipeline {
 
         stage('Checkout from Git') {
             steps {
-                git branch: 'master', url: 'https://github.com/gsharma1298/micro-service.git'
+                git branch: 'master', url: 'https://github.com/effiong20/micro-service2.git'
             }
         }
 
@@ -40,9 +40,9 @@ pipeline {
             steps {
                 script {
                     sh '''
-                aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 253291597598.dkr.ecr.ap-south-1.amazonaws.com    
-		docker tag adservice:latest 253291597598.dkr.ecr.ap-south-1.amazonaws.com/adservice:${BUILD_NUMBER}
-                    docker push 253291597598.dkr.ecr.ap-south-1.amazonaws.com/adservice:${BUILD_NUMBER}
+                      aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 820242947556.dkr.ecr.us-east-1.amazonaws.com
+		              docker tag adservice:latest 820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice:latest:${BUILD_NUMBER}
+                    docker push 820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice:latest:${BUILD_NUMBER}
                     '''
                 }
             }

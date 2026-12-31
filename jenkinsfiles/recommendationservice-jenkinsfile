@@ -12,7 +12,7 @@ pipeline {
         stage('Checkout from Git') {
             steps {
                 git branch: 'master',
-                    url: 'https://github.com/gsharma1298/micro-service.git'
+                    url: 'https://github.com/effiong20/micro-service.git'
             }
         }
 
@@ -35,18 +35,13 @@ pipeline {
                 script {
                     sh '''
                         # Login to AWS ECR
-                        aws ecr get-login-password --region ap-south-1 | \
-                        docker login \
-                        --username AWS \
-                        --password-stdin 253291597598.dkr.ecr.ap-south-1.amazonaws.com
+                        aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 820242947556.dkr.ecr.us-east-1.amazonaws.com
 
                         # Tag Docker image
-                        docker tag recommendationservice:latest \
-                        253291597598.dkr.ecr.ap-south-1.amazonaws.com/recommendationservice:${BUILD_NUMBER}
+                        docker tag recommendationservice:latest 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:latest:${BUILD_NUMBER}
 
                         # Push Docker image
-                        docker push \
-                        253291597598.dkr.ecr.ap-south-1.amazonaws.com/recommendationservice:${BUILD_NUMBER}
+                        docker push 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:latest:${BUILD_NUMBER}
                     '''
                 }
             }
@@ -55,10 +50,10 @@ pipeline {
         stage('Update Deployment file') {
             environment {
                 GIT_REPO_NAME = "micro-service"
-                GIT_EMAIL = "gsharma1298@gmail.com"
-                GIT_USER_NAME = "gsharma1298"
+                GIT_EMAIL = "effiongeno20@gmail.com"
+                GIT_USER_NAME = "effiong20"
                 IMAGE_NAME = "recommendationservice"
-                REPO_URL = "253291597598.dkr.ecr.ap-south-1.amazonaws.com/recommendationservice"
+                REPO_URL = "820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice"
                 YAML_FILE = "recommendationservice.yaml"
             }
 
