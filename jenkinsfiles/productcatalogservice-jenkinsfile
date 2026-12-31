@@ -41,7 +41,7 @@ pipeline {
         }
         stage('Update Deployment file') {
             environment {
-                GIT_REPO_NAME = "micro-service"
+                GIT_REPO_NAME = "micro-service2"
                  GIT_EMAIL = "effiongeno20@gmail.com"
                 GIT_USER_NAME = "effiong20"
                 IMAGE_NAME = "productcatalogservice"
