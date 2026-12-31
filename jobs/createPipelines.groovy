@@ -1,4 +1,4 @@
-def repoUrl = "https://github.com/gsharma1298/micro-service.git"
+def repoUrl = "https://github.com/effiong20/micro-service2.git"
 
 def pipelineFiles = [
     "adservice-jenkinsfile",
@@ -33,7 +33,7 @@ pipelineFiles.each { file ->
                         remote {
                             url(repoUrl)
                         }
-                        branch("*/master")
+                        branch("*/develop/branch")
                     }
                 }
                 scriptPath("jenkinsfiles/${file}")
