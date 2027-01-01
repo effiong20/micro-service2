@@ -11,7 +11,7 @@ pipeline {
 
         stage('Checkout from Git') {
             steps {
-                git branch: 'master',
+                git branch: 'develop/branch',
                     url: 'https://github.com/effiong20/micro-service2.git'
             }
         }
@@ -20,7 +20,7 @@ pipeline {
             steps {
                 script {
                     dir('src/recommendationservice') {
-                        sh 'docker system prune -f'
+                     #   sh 'docker system prune -f'
                         sh 'docker container prune -f'
                         sh 'docker build -t recommendationservice .'
                     }

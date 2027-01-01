@@ -9,14 +9,14 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'master', url: 'https://github.com/effiong20/micro-service2.git'
+                git branch: 'develop/branch', url: 'https://github.com/effiong20/micro-service2.git'
             }
         }
         stage("Docker Image Build") {
             steps {
                 script {
                     dir('src/loadgenerator') {
-                        sh 'docker system prune -f'
+                     #   sh 'docker system prune -f'
                         sh 'docker container prune -f'
                         sh 'docker build -t loadgenerator .'
                     }
