@@ -183,7 +183,7 @@ resource "aws_eks_cluster" "eks" {
   access_config {
     authentication_mode                         = "API_AND_CONFIG_MAP"
     bootstrap_cluster_creator_admin_permissions = true
-
+  }
   
   vpc_config {
     subnet_ids = slice(data.aws_subnets.default.ids, 0, 2)
@@ -275,3 +275,5 @@ resource "aws_iam_openid_connect_provider" "eks_oidc" {
 
   url = data.aws_eks_cluster.eks_oidc.identity[0].oidc[0].issuer
 }
+
+
