@@ -20,9 +20,10 @@ pipeline {
             steps {
                 script {
                     dir('src/recommendationservice') {
-                     #   sh 'docker system prune -f'
+                       sh 'docker system prune -f'
                         sh 'docker container prune -f'
                         sh 'docker build -t recommendationservice .'
+                        sh 'docker images'
                     }
                 }
             }
@@ -38,10 +39,10 @@ pipeline {
                         aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 820242947556.dkr.ecr.us-east-1.amazonaws.com
 
                         # Tag Docker image
-                        docker tag recommendationservice:latest 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:latest:${BUILD_NUMBER}
+                        docker tag recommendationservice:latest 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:${BUILD_NUMBER}
 
                         # Push Docker image
-                        docker push 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:latest:${BUILD_NUMBER}
+                        docker push 820242947556.dkr.ecr.us-east-1.amazonaws.com/recommendationservice:${BUILD_NUMBER}
                     '''
                 }
             }
@@ -86,7 +87,7 @@ pipeline {
 
                                 git push \
                                 https://${git_token}@github.com/${GIT_USER_NAME}/${GIT_REPO_NAME}.git \
-                                HEAD:master
+                                HEAD:develop/branch
                             fi
                         '''
                     }
