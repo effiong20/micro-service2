@@ -53,7 +53,7 @@ pipeline {
     stage('Update Deployment file') {
             steps {
                 dir('kubernetes-files') {
-                    withCredentials([string(credentialsId: 'git_token', variable: 'git_token')]) {
+                    withCredentials([string(credentialsId: 'git-tokan', variable: 'git_token')]) {
                         sh '''
                             git config user.email "${GIT_EMAIL}"
                             git config user.name "${GIT_USER_NAME}"
