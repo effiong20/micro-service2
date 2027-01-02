@@ -28,7 +28,7 @@ pipeline {
             steps {
                 script {
                     dir('src/adservice') {
-                     // sh 'docker system prune -f'
+                      sh 'docker system prune -f'
                         sh 'docker container prune -f'
                         sh 'docker build -t adservice .'
                     }
