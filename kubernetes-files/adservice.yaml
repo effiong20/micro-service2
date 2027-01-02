@@ -28,7 +28,7 @@ spec:
               - ALL
           privileged: false
           readOnlyRootFilesystem: true
-        image: 820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice:12
+        image: 820242947556.dkr.ecr.us-east-1.amazonaws.com/adservice:14
         ports:
         - containerPort: 9555
         env:
