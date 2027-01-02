@@ -9,7 +9,7 @@ pipeline {
         }
         stage('Checkout from Git') {
             steps {
-                git branch: 'develop/branch', url: ''https://github.com/effiong20/micro-service2.git'
+                git branch: 'develop/branch', url: 'https://github.com/effiong20/micro-service2.git'
         }
         stage("Docker Image Build") {
             steps {
